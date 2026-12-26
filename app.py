@@ -243,6 +243,7 @@ def nearest():
     result.sort(key=lambda x:x["distance_km"])
     return jsonify(result[:5])
 
-if __name__=="__main__":
-    init_db()
-    app.run(host="127.0.0.1",port=5000,debug=True)
+# Initialize database when Gunicorn imports the app
+init_db()
+if __name__ == "__main__":
+    app.run(host="0.0.0.0", port=5000, debug=True)
